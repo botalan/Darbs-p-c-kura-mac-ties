@@ -1,21 +1,33 @@
 <x-app-layout>
-    <h1>All posts</h1>
-    <a href="/posts/create">Create post</a>
-    <ul>
-        @foreach($posts as $post)
-            <li>
-                <h2>Title: {{ $post->title }}</h2>
-                <p>Content: {{ $post->content }}</p>
-                <div>
-                    <a href="/posts/{{ $post->id }}">Show</a>
-                    <a href="/posts/{{ $post->id }}/edit">Edit</a>
-                    <form action="/posts/{{ $post->id }}/destroy" method="post">
-                        @csrf
-                        @method('delete')
-                        <input type="submit" value="Delete">
-                    </form>
-                </div>
-            </li>
-        @endforeach
-    </ul>
+    <div class="container">
+        <h1>All posts</h1>
+            @foreach (['success', 'error', 'warning', 'info'] as $msg)
+                @if(session($msg))
+                    <div class="flash flash-{{ $msg }}">
+                        {{ session($msg) }}
+                    </div>
+                @endif
+            @endforeach
+        <a href="{{ route('posts.create') }}" class="btn primary">Create post</a>
+
+        <ul class="post-list">
+            @foreach($posts as $post)
+                <li class="card">
+                    <h2>{{ $post->title }}</h2>
+                    <p>{{ $post->content }}</p>
+
+                    <div class="actions">
+                        <a href="{{ route('posts.show', $post->id) }}" class="btn">Show</a>
+                        <a href="{{ route('posts.edit', $post->id) }}" class="btn secondary">Edit</a>
+
+                        <form action="{{ route('posts.destroy', $post->id) }}" method="post">
+                            @csrf
+                            @method('delete')
+                            <input type="submit" value="Delete" class="btn danger">
+                        </form>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    </div>
 </x-app-layout>

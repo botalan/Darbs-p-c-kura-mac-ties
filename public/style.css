@@ -1,0 +1,171 @@
+/* Page background with image */
+body {
+  font-family: Arial, sans-serif;
+  background: url('/img.png') no-repeat center center fixed;
+  background-size: cover; /* makes the image cover the whole page */
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Post list */
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  margin-right: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  background: #6366f1;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* Variants */
+.primary {
+  background: #4f46e5;
+}
+
+.secondary {
+  background: #6b7280;
+}
+
+.danger {
+  background: #ef4444;
+}
+
+/* Actions row */
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+form {
+  display: inline;
+}
+
+/* Form layout */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inputs */
+.input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Textarea resize */
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Error box */
+.alert {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Field error text */
+.error-text {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: -5px;
+  margin-bottom: 5px;
+}
+
+/* Highlight invalid inputs */
+.input.error {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Flash messages */
+.flash {
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Flash variants */
+.flash-success {
+  background: #d1fae5;  /* light green */
+  color: #065f46;       /* dark green */
+}
+
+.flash-error {
+  background: #fee2e2;  /* light red */
+  color: #991b1b;       /* dark red */
+}
+
+.flash-warning {
+  background: #fef3c7;  /* light yellow */
+  color: #78350f;       /* dark yellow */
+}
+
+.flash-info {
+  background: #dbeafe;  /* light blue */
+  color: #1e3a8a;       /* dark blue */
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
